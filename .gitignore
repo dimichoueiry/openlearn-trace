@@ -1,0 +1,6 @@
+output/
+media/
+dist/
+build/
+__pycache__/
+.pytest_cache/

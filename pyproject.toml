@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openlearn-trace"
+version = "0.1.0"
+description = "Trace-based NumPy and PyTorch operation visualizer with Manim scenes"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "OpenLearn Contributors" },
+]
+keywords = ["numpy", "pytorch", "manim", "visualization", "education", "deep-learning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numpy>=1.26",
+    "manim>=0.18",
+]
+
+[project.urls]
+Homepage = "https://github.com/dimichoueiry/openlearn-trace"
+Repository = "https://github.com/dimichoueiry/openlearn-trace"
+Issues = "https://github.com/dimichoueiry/openlearn-trace/issues"
+
+[project.optional-dependencies]
+torch = [
+    "torch>=2.2",
+]
+dev = [
+    "pytest>=8.0",
+    "build>=1.2.2",
+    "twine>=5.1.1",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+openlearn-trace-run = "openlearn_trace.run:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openlearn_trace"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/openlearn_trace",
+    "tests",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
